@@ -162,19 +162,20 @@ This keeps Calendar Engine isolated — it only fetches, normalizes, and stores.
 
 | Function | Input | Output | Description |
 |----------|-------|--------|-------------|
-| `syncCalendar` | `userId, provider, dateFrom, dateTo` | `BusyBlock[]` | Full sync cycle |
+| `syncCalendar` | `userId, provider, dateFrom, dateTo` | `BusyBlock[]` | Full sync cycle — see actual signature (takes repo + fetchEvents) |
 | `normalizeGoogleEvents` | `rawEvents[], userId` | `BusyBlock[]` | Google → canonical |
 | `normalizeMSGraphEvents` | `rawEvents[], userId` | `BusyBlock[]` | Microsoft → canonical |
 | `normalizeICalEvents` | `icalString, userId` | `BusyBlock[]` | ICS → canonical |
-| `expandRecurringEvent` | `rruleString, dtstart, exdates, range` | `Date[]` | RRULE expansion |
-| `getBusyBlocks` | `userId, rangeStart, rangeEnd` | `BusyBlock[]` | Query stored busy events |
+| `expandRecurringEvent` | `rruleString, dtstart, exdates, rangeStart, rangeEnd` | `DateTime[]` | RRULE expansion (uses Luxon DateTime) |
+| `getBusyBlocks` | `userId, rangeStart, rangeEnd` | `BusyBlock[]` | Query stored busy events — see actual signature (takes repo) |
+| `parseExdates` | `string[]` | `DateTime[]` | Parse EXDATE strings from provider |
 
 ## Success Criteria
-- [ ] Google sync stores and uses syncToken correctly (initial full sync → subsequent incremental)
-- [ ] Microsoft deltaLink persists and resumes correctly
-- [ ] iCal URL parse handles standard .ics output from Google Calendar and Outlook
-- [ ] Recurring event expansion produces correct occurrences within date range
-- [ ] EXDATEs are excluded from recurring event expansions
-- [ ] `busy = false` events (transparent/ free) are not treated as busy blocks
-- [ ] Paginated results are fully fetched (not just first page)
-- [ ] Duplicate external events (same externalId + originalStart) are idempotent
+- [x] Google sync stores and uses syncToken correctly (initial full sync → subsequent incremental)
+- [x] Microsoft deltaLink persists and resumes correctly
+- [x] iCal URL parse handles standard .ics output from Google Calendar and Outlook
+- [x] Recurring event expansion produces correct occurrences within date range
+- [x] EXDATEs are excluded from recurring event expansions
+- [x] `busy = false` events (transparent/ free) are not treated as busy blocks
+- [ ] Paginated results are fully fetched (not just first page) — handled in framework layer via fetchEvents callback
+- [x] Duplicate external events (same externalId + originalStart) are idempotent — via DB UNIQUE constraint

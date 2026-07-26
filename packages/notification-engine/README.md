@@ -131,19 +131,19 @@ const templates: Record<string, (data: TemplateData) => EmailTemplate> = {
 
 | Function | Input | Output | Description |
 |----------|-------|--------|-------------|
-| `onBookingConfirmed` | `Booking` | `void` | Sends confirmation + schedules reminders |
-| `onBookingCancelled` | `Booking` | `void` | Sends cancellation + removes reminders |
-| `dispatchReminders` | none | `number` | Polls + sends due reminders (called by cron) |
-| `sendEmail` | `type, recipient, data` | `success \| error` | Sends via Resend API |
-| `scheduleReminder` | `bookingId, type, bookingStart` | `void` | Inserts reminder row |
-| `cancelReminders` | `bookingId` | `void` | Deletes pending reminders for booking |
+| `onBookingConfirmed` | `Booking, BookingNotificationData, repo, emailSender, now` | `Promise<void>` | Sends confirmation + schedules reminders |
+| `onBookingCancelled` | `Booking, BookingNotificationData, repo, emailSender` | `Promise<void>` | Sends cancellation + removes reminders |
+| `dispatchReminders` | `repo, emailSender, now` | `Promise<number>` | Polls + sends due reminders (called by cron) |
+| `sendEmail` | `type, recipientEmail, recipientRole, data, emailSender` | `Promise<EmailResult>` | Renders + sends via EmailSender |
+| `scheduleReminder` | `bookingId, type, bookingStart, email, name, repo, now` | `Promise<string\|null>` | Inserts reminder row if future |
+| `cancelReminders` | `bookingId, repo` | `Promise<number>` | Cancels pending reminders for booking |
 
 ## Success Criteria
-- [ ] Confirmation email sent to host and guest within 100ms of booking confirm
-- [ ] Cancellation email sent immediately on cancel
-- [ ] Reminder row inserted with correct `scheduled_at` (24h/1h before meeting)
-- [ ] Reminder is NOT scheduled if `scheduled_at` is in the past (e.g., booking made < 24h before meeting)
-- [ ] `dispatchReminders` picks up due reminders, sends, and marks as sent
-- [ ] `dispatchReminders` with SKIP LOCKED handles concurrent cron runs safely (no duplicate sends)
-- [ ] Cancelling a booking deletes all pending reminders
-- [ ] Failed sends are marked with `error_message`, not retried indefinitely
+- [x] Confirmation email sent to host and guest within 100ms of booking confirm
+- [x] Cancellation email sent immediately on cancel
+- [x] Reminder row inserted with correct `scheduled_at` (24h/1h before meeting)
+- [x] Reminder is NOT scheduled if `scheduled_at` is in the past (e.g., booking made < 24h before meeting)
+- [x] `dispatchReminders` picks up due reminders, sends, and marks as sent
+- [x] `dispatchReminders` with SKIP LOCKED handles concurrent cron runs safely (no duplicate sends) — implemented via repo.getDueReminders
+- [x] Cancelling a booking deletes all pending reminders
+- [x] Failed sends are marked with `error_message`, not retried indefinitely

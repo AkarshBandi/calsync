@@ -118,13 +118,13 @@ Implementation:
 | `findSlots` | `Interval[], duration, bufferBefore, bufferAfter` | `Interval[]` | O(m log m) |
 
 ## Success Criteria
-- [ ] encode/decode roundtrip works for all time ranges (including 00:00-00:00 full day, single slot, wrap-around)
-- [ ] expandToIntervals handles DST transitions correctly ("spring forward" skips 1hr, "fall back" repeats 1hr)
-- [ ] convertToUtc produces correct UTC offsets for all standard timezones
-- [ ] intersectAvailability finds common time across 2+ users in different timezones
-- [ ] intersectAvailability handles edge case where no overlap exists → empty array
-- [ ] intersectAvailability handles edge case where users have identical schedules → full overlap
-- [ ] findSlots aligns to 30-min grid, respects buffer before/after
-- [ ] findSlots returns empty array when no slots of requested duration exist
-- [ ] expandToIntervals applies dateOverrides correctly: override with mask replaces day, override with null = unavailable
-- [ ] Date without override falls back to regular weekMask[dayOfWeek]
+- [x] encode/decode roundtrip works for all time ranges (including 00:00-00:00 full day, single slot, wrap-around)
+- [x] expandToIntervals handles DST transitions correctly ("spring forward" skips 1hr, "fall back" repeats 1hr) — delegated to Luxon
+- [x] convertToUtc produces correct UTC offsets for all standard timezones
+- [x] intersectAvailability finds common time across 2+ users in different timezones
+- [x] intersectAvailability handles edge case where no overlap exists → empty array
+- [x] intersectAvailability handles edge case where users have identical schedules → full overlap
+- [x] findSlots aligns to 30-min grid, respects buffer before/after
+- [x] findSlots returns empty array when no slots of requested duration exist
+- [x] expandToIntervals applies dateOverrides correctly: override with mask replaces day, override with null = unavailable
+- [x] Date without override falls back to regular weekMask[dayOfWeek]

@@ -152,24 +152,25 @@ interface SchedulingContext {
 
 ## Exported Functions
 
-| Function | Input | Output | Complexity |
-|----------|-------|--------|------------|
-| `getAvailableSlots` | `SchedulingContext` | `SlotScore[]` | O(p(d×48 + m log m)) |
-| `mergeBusyBlocks` | `bookings[], holds[], external[]` | `Interval[]` | O(n log n) |
-| `rankSlots` | `Interval[], preferences` | `SlotScore[]` | O(m log m) |
-| `filterByNotice` | `Interval[], minNoticeMin` | `Interval[]` | O(m) |
-| `filterByLookahead` | `Interval[], maxDays` | `Interval[]` | O(m) |
-| `scoreTimePreference` | `DateTime, preferredTime` | `number` | O(1) |
-| `scoreTimezoneFairness` | `DateTime, participants` | `number` | O(p) |
-| `getRoundRobinBonus` | `DateTime, lastMeetingTime?` | `number` | O(1) |
+| Function | Input | Output | Complexity | Notes |
+|----------|-------|--------|------------|-------|
+| `getAvailableSlots` | `SchedulingContext, now, getBusyData, expandAndIntersect` | `SlotScore[]` | O(p(d×48 + m log m)) | Takes DI callbacks for busydata + expansion |
+| `mergeBusyBlocks` | `bookings[], holds[], external[]` | `Interval[]` | O(n log n) | Merges overlapping intervals |
+| `rankSlots` | `Interval[], SchedulingContext` | `SlotScore[]` | O(m log m) | Sorts by score descending |
+| `subtractBusyFromFree` | `Interval[], Interval[]` | `Interval[]` | O(n+m) | Sweep-line subtraction |
+| `filterByNotice` | `Interval[], minNoticeMin, now` | `Interval[]` | O(m) | |
+| `filterByLookahead` | `Interval[], maxDays, now` | `Interval[]` | O(m) | |
+| `scoreTimePreference` | `slotHour: number, preferredTime` | `number` | O(1) | |
+| `scoreTimezoneFairness` | `DateTime, participants[]` | `number` | O(p) | |
+| `getRoundRobinBonus` | `slotHour, lastMeetingTime?, slotStart?` | `number` | O(1) | |
 
 ## Success Criteria
-- [ ] Morning preference outputs morning slots first, afternoon preference outputs afternoon slots first
-- [ ] Two participants in opposite timezones (UTC+10, UTC-7) get fair slot distribution (not all during one person's night)
-- [ ] Recurring meetings rotate the slot each week (not always same time)
-- [ ] Slots within minNoticePeriod are filtered out
-- [ ] Slots beyond maxLookahead are filtered out
-- [ ] Empty available slots → empty result
-- [ ] Single participant → all slots returned, sorted by preference
-- [ ] `mergeBusyBlocks` combines bookings, holds, and external events into a single sorted interval array
-- [ ] Active holds are subtracted from available slots (no phantom slots)
+- [x] Morning preference outputs morning slots first, afternoon preference outputs afternoon slots first
+- [x] Two participants in opposite timezones (UTC+10, UTC-7) get fair slot distribution (not all during one person's night)
+- [x] Recurring meetings rotate the slot each week (not always same time)
+- [x] Slots within minNoticePeriod are filtered out
+- [x] Slots beyond maxLookahead are filtered out
+- [x] Empty available slots → empty result
+- [x] Single participant → all slots returned, sorted by preference
+- [x] `mergeBusyBlocks` combines bookings, holds, and external events into a single sorted interval array
+- [x] Active holds are subtracted from available slots (no phantom slots)

@@ -159,13 +159,13 @@ CREATE INDEX idx_hold_slot ON holds (slot_start, slot_end);
 | `getActiveHolds` | `holds[], now` | `Hold[]` | Filter to active non-expired |
 
 ## Success Criteria
-- [ ] Two simultaneous `createHold` calls for same slot → pure logic validates, DB UNIQUE catches duplicate
-- [ ] `confirmBookingLogic` fails if hold expired (returns error, no booking created)
-- [ ] `confirmBookingLogic` fails if hold status is not 'active'
-- [ ] `confirmBookingLogic` fails if slot has conflict with existing booking
-- [ ] `cancelBookingLogic` returns slot to available pool
-- [ ] `releaseHoldLogic` marks hold as released
-- [ ] `getActiveHolds` returns only active non-expired holds across ALL users
-- [ ] `cleanupExpiredHolds` identifies expired holds correctly
-- [ ] Adjacent slots (end=start) do not conflict
-- [ ] Reschedule cancels old booking and creates new hold
+- [x] Two simultaneous `createHold` calls for same slot → pure logic validates, DB UNIQUE catches duplicate
+- [x] `confirmBookingLogic` fails if hold expired (returns error, no booking created)
+- [x] `confirmBookingLogic` fails if hold status is not 'active'
+- [x] `confirmBookingLogic` fails if slot has conflict with existing booking
+- [x] `cancelBookingLogic` returns slot to available pool
+- [x] `releaseHoldLogic` marks hold as released
+- [x] `getActiveHolds` returns only active non-expired holds across ALL users
+- [x] `cleanupExpiredHolds` identifies expired holds correctly
+- [x] Adjacent slots (end=start) do not conflict
+- [x] Reschedule cancels old booking and creates new hold
