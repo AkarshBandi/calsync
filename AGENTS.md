@@ -17,6 +17,12 @@
 - Use Luxon for all datetime operations. No native Date.
 - Use bigint for bitmask operations.
 - Tests must cover: happy path, edge cases (empty, full, boundaries), and error cases.
+- Server actions in `apps/web/src/app/actions/` orchestrate engines + repositories.
+- Repositories in `apps/web/src/lib/repositories/` implement engine interfaces via Drizzle queries.
+- DB schema in `apps/web/src/db/schema.ts` — all 11 tables for auth + 5 engines.
+- Better Auth at `apps/web/src/lib/auth.ts` with drizzle adapter.
+- Root typecheck: `npm run typecheck` runs for each package and apps/web.
+- Root test: `npm test` runs all 221+ tests across 22 files.
 
 ## Naming
 - Functions: `verbNoun()` — `encodeDayMask`, `findSlots`, `intersectWeekMasks`

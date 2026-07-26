@@ -16,8 +16,8 @@ export function findSlots(
   const aligned: Interval[] = [];
 
   for (const interval of freeIntervals) {
-    const start = applyBuffer(interval.start, bufferBeforeMinutes);
-    const end = applyBuffer(interval.end, -bufferAfterMinutes);
+    const start = applyBuffer(interval.start!, bufferBeforeMinutes);
+    const end = applyBuffer(interval.end!, -bufferAfterMinutes);
     if (start >= end) continue;
 
     const effectiveInterval = Interval.fromDateTimes(start, end);
@@ -39,8 +39,8 @@ function alignAndSlice(
   results: Interval[]
 ): void {
   const durationMs = durationMinutes * 60 * 1000;
-  let cursor = interval.start;
-  const end = interval.end;
+  let cursor = interval.start!;
+  const end = interval.end!;
 
   while (cursor < end) {
     const slotEnd = cursor.plus({ milliseconds: durationMs });

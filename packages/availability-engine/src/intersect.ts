@@ -59,8 +59,8 @@ export function intersectAvailability(users: UserIntervals[]): Interval[] {
 
   for (const user of users) {
     for (const interval of user.intervals) {
-      events.push({ time: interval.start, delta: 1 });
-      events.push({ time: interval.end, delta: -1 });
+      events.push({ time: interval.start!, delta: 1 });
+      events.push({ time: interval.end!, delta: -1 });
     }
   }
 

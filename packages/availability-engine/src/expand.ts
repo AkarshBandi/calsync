@@ -59,7 +59,7 @@ export function expandToIntervals(
   dateOverrides: DateOverride[],
   dateFrom: DateTime,
   dateTo: DateTime,
-  timezone: string
+  _timezone: string
 ): Interval[] {
   const tzDateFrom = dateFrom.startOf('day');
   const tzDateTo = dateTo.startOf('day');
@@ -80,11 +80,11 @@ export function expandToIntervals(
 
 export function convertToUtc(
   intervals: Interval[],
-  timezone: string
+  _timezone: string
 ): Interval[] {
   return intervals.map(interval => {
-    const start = interval.start.setZone('utc');
-    const end = interval.end.setZone('utc');
+    const start = interval.start!.setZone('utc');
+    const end = interval.end!.setZone('utc');
     return Interval.fromDateTimes(start, end);
   });
 }

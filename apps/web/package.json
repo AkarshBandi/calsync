@@ -1,0 +1,38 @@
+{
+  "name": "@calsync/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@calsync/availability-engine": "*",
+    "@calsync/booking-engine": "*",
+    "@calsync/calendar-engine": "*",
+    "@calsync/scheduling-engine": "*",
+    "@calsync/notification-engine": "*",
+    "drizzle-orm": "^0.45.0",
+    "better-auth": "^1.6.0",
+    "@neondatabase/serverless": "^1.1.0",
+    "postgres": "^3.4.0",
+    "luxon": "^3.7.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.4",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.5.0",
+    "tailwindcss": "^4.0.0",
+    "postcss": "^8.5.0"
+  }
+}
