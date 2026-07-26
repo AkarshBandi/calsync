@@ -1,0 +1,20 @@
+{
+  "name": "calsync",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint packages/*/src"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.2",
+    "luxon": "^3.7.2",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
